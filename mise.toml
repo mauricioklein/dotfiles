@@ -36,7 +36,6 @@ task.run_auto_install = false
 bat = "latest"
 bun = "latest"
 claude = "latest"
-codex = "latest"
 delta = "latest"
 fd = "latest"
 fzf = "latest"
