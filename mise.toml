@@ -90,7 +90,16 @@ run = [
   "mise prune -y",
   "mise bootstrap packages upgrade",
   "./scripts/generate-caches.sh",
+  "npx skills update -h",
   "mise run check",
+]
+
+[tasks."skills-update"]
+description = "Update Pi extensions and globally installed agent skills"
+dir = "~/.dotfiles"
+run = [
+  "pi update --extensions",
+  "npx skills update -g",
 ]
 
 [tasks."brew:upgrade:unmanaged:preview"]
