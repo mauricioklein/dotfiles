@@ -90,27 +90,21 @@ run = [
   "mise prune -y",
   "mise bootstrap packages upgrade",
   "./scripts/generate-caches.sh",
-  "npx skills update -h",
   "mise run check",
 ]
-
-[tasks."skills-update"]
-description = "Update Pi extensions and globally installed agent skills"
-dir = "~/.dotfiles"
-run = [
-  "pi update --extensions",
-  "npx skills update -g",
-]
-
-[tasks."brew:upgrade:unmanaged:preview"]
-description = "Preview all Homebrew upgrades, including packages not managed by mise"
-dir = "~/.dotfiles"
-run = "brew upgrade -g --dry-run"
 
 [tasks."brew:upgrade:unmanaged"]
 description = "Upgrade all Homebrew packages, including packages not managed by mise, then clean up"
 dir = "~/.dotfiles"
 run = "brew upgrade -g && brew cleanup"
+
+[tasks."skills-update"]
+description = "Update Pi extensions and globally installed agent skills"
+dir = "~/.dotfiles"
+run = [
+  "npx skills update -g",
+  "pi update --extensions",
+]
 
 [dotfiles]
 # Self-management — mise manages its own config symlink
