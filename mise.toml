@@ -56,6 +56,7 @@ uv = "latest"
 zig = "latest"
 zoxide = "latest"
 pnpm = "latest"
+"npm:@openai/codex" = "latest"
 
 [tasks.bootstrap]
 dir = "~/.dotfiles"
