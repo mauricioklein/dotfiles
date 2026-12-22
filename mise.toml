@@ -73,6 +73,11 @@ description = "Apply the declared setup, regenerate artifacts, and check it"
 dir = "~/.dotfiles"
 run = ["./bootstrap.sh", "./scripts/repair.sh", "mise run check"]
 
+[tasks.test]
+description = "Run the dotfiles script tests"
+dir = "~/.dotfiles"
+run = "./tests/select-tools.sh"
+
 [tasks."update:preview"]
 description = "Preview tool, package, prune, and unmanaged package changes"
 dir = "~/.dotfiles"
