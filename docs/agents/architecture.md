@@ -11,7 +11,9 @@
    absent; prompt only for missing values. Legacy regular Git or hushlogin files
    are moved to a `.dotfiles-backup` path rather than overwritten during the
    symlink handoff.
-4. Run `mise bootstrap`.
+4. Run `scripts/select-tools.sh` to choose this machine's optional tools from
+   `catalog.toml` and write them to `~/.config/mise/conf.d/machine.toml`.
+5. Run `mise bootstrap`.
 
 Mise then applies bootstrap packages, dotfiles, tools, and the `bootstrap` task.
 The task runs `scripts/generate-caches.sh`, which creates shell integrations and
@@ -21,8 +23,14 @@ path.
 
 ## Ownership model
 
-- `mise.toml` is the control plane and source of truth for tools, packages,
-  dotfiles, and tasks.
+- `mise.toml` is the control plane and source of truth for core tools,
+  packages, dotfiles, and tasks. Core means the shell config or scripts need it
+  on every machine.
+- `catalog.toml` lists the optional tools and packages, in groups. Mise does not
+  load it. `scripts/select-tools.sh` records each machine's decisions in
+  `~/.local/state/dotfiles/selection` and writes the selected entries to
+  `~/.config/mise/conf.d/machine.toml`, which mise merges with `mise.toml`.
+  Both are generated host files.
 - Shared whole-file dotfiles are symlinked into place, including Git config,
   hushlogin, Vim, Git ignore, and XDG config entries. Editing either the repo
   source or its live symlink edits the same file.
@@ -55,7 +63,7 @@ last so machine-specific settings can win.
 - Mise itself is installed by `bootstrap.sh` only when absent.
 - Bootstrap system packages are declared under `[bootstrap.packages]`.
 - Runtime and CLI tools are declared under `[tools]`; their current inventory is
-  always in `mise.toml`, not in this document.
+  always in `mise.toml` plus `catalog.toml`, not in this document.
 - Git identity, shell-local overrides, credentials, and unrelated host software
   remain local rather than being imported into the repository.
 

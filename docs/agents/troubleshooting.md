@@ -23,6 +23,7 @@ in a host rc file.
 | Symptom | Diagnose first | Smallest repair and mutation |
 | --- | --- | --- |
 | A declared command is missing | `type -a <command>`; `mise bootstrap status --missing` | `mise run repair`; changes tool/install state, not repo source |
+| An optional tool or app is missing on one machine | The "Machine selection" section of `mise run check`; `mise config ls` should list `conf.d/machine.toml` | `mise run select`, then `mise run repair`; changes the host selection files and install state |
 | Prompt, `z`, FZF history, or `wt` is broken | Check the relevant file under `zsh/cache/` and `command -v starship zoxide fzf wt` | `mise run repair` or `./scripts/generate-caches.sh`; changes ignored generated files |
 | Completion is stale or slow | Check `zsh/cache/.zcompdump` age and `mise which zsh` | Remove only `~/.dotfiles/zsh/cache/.zcompdump*`, then start Zsh; changes generated cache |
 | Git settings are wrong | Confirm `~/.gitconfig` resolves to the repo and inspect `git config --global --includes --show-origin` locally without copying identity values into a report | Restore the managed link with `mise run repair`; identity repair belongs in private `~/.gitconfig.local` |
