@@ -84,8 +84,6 @@ disable these shortcuts in **System Settings → Keyboard → Keyboard Shortcuts
 so they don't intercept Herdr bindings:
 
 - **Input Sources → Select the previous input source** (`Ctrl-Space`)
-- **Mission Control → Mission Control** (`Ctrl-Up`)
-- **Mission Control → Application windows** (`Ctrl-Down`)
 
 The tracked config contains the complete binding reference.
 
