@@ -25,7 +25,9 @@ starship = "latest"
 zoxide = "latest"
 
 [tasks.bootstrap]
+description = "Regenerate shell integrations; run by mise bootstrap"
 dir = "~/.dotfiles"
+hide = true
 run = "./scripts/generate-caches.sh"
 
 [tasks.check]
@@ -48,6 +50,7 @@ run = "./scripts/select-tools.sh --reconfigure"
 [tasks.test]
 description = "Run the dotfiles script tests"
 dir = "~/.dotfiles"
+hide = true
 run = "./tests/select-tools.sh"
 
 [tasks.update]
@@ -58,11 +61,13 @@ run = "./scripts/update.sh"
 [tasks."brew:upgrade:unmanaged"]
 description = "Upgrade all Homebrew packages, including packages not managed by mise, then clean up"
 dir = "~/.dotfiles"
+hide = true
 run = "brew upgrade -g && brew cleanup"
 
 [tasks."skills-update"]
 description = "Update Pi extensions and globally installed agent skills"
 dir = "~/.dotfiles"
+hide = true
 run = [
   "if command -v npx >/dev/null; then npx skills update -g; else echo 'npx not found; skipping agent skills'; fi",
   "if command -v pi >/dev/null; then pi update --extensions; else echo 'pi not installed; skipping Pi extensions'; fi",

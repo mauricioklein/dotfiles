@@ -40,9 +40,10 @@ mise itself is a separate, approved maintenance step.
 
 ## Extra Homebrew upgrades
 
-`mise run brew:upgrade:unmanaged:preview` runs
-`brew upgrade -g --dry-run`. After reviewing and approving the changes,
-`mise run brew:upgrade:unmanaged` runs `brew upgrade -g && brew cleanup`.
+Preview with `brew upgrade -g --dry-run`. After reviewing and approving the
+changes, `mise run brew:upgrade:unmanaged` runs `brew upgrade -g && brew cleanup`.
+This task and `skills-update` are hidden from `mise tasks`, as are the internal
+`bootstrap` and `test` tasks; `mise tasks --hidden` lists them.
 Cleanup runs only after a successful upgrade and removes old Homebrew versions
 and stale downloads, not arbitrary untracked files. This handles Homebrew-owned
 casks that mise leaves unchanged, as well as packages not tracked by mise.
