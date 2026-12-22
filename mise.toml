@@ -47,6 +47,12 @@ dir = "~/.dotfiles"
 raw = true
 run = "./scripts/select-tools.sh --reconfigure"
 
+[tasks.macos-defaults]
+description = "Apply opinionated macOS defaults (keyboard, Dock, Finder); run on purpose"
+dir = "~/.dotfiles"
+raw = true
+run = "./scripts/macos-defaults.sh"
+
 [tasks.test]
 description = "Run the dotfiles script tests"
 dir = "~/.dotfiles"
