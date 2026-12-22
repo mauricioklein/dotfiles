@@ -69,3 +69,9 @@ title = "Desktop apps"
 "brew-cask:visual-studio-code" = "latest"
 "brew-cask:vlc" = "latest"
 "brew-cask:wispr-flow" = "latest"
+
+[groups.fonts]
+title = "Fonts"
+
+[groups.fonts.packages]
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
