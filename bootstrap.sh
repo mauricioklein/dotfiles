@@ -88,6 +88,11 @@ mkdir -p "$HOME/.config/mise"
 ln -sf "$DOTFILES_DIR/mise.toml" "$HOME/.config/mise/config.toml"
 echo "  ✓ ~/.config/mise/config.toml → mise.toml"
 
+# Generated completions are gitignored, so a fresh clone lacks this dir, and
+# mise refuses to apply the symlink-each source if it doesn't exist.
+mkdir -p "$DOTFILES_DIR/zsh/completions"
+echo "  ✓ zsh/completions ready"
+
 # Trust the config (required when symlink points outside ~/.config/mise/)
 mise trust "$DOTFILES_DIR/mise.toml" 2>/dev/null || true
 echo "  ✓ mise.toml trusted"
