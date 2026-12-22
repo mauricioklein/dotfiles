@@ -1,0 +1,71 @@
+# Optional tools and packages, chosen per machine.
+#
+# mise does not load this file. scripts/select-tools.sh (run by bootstrap.sh and
+# `mise run select`) writes the entries chosen on a machine to
+# ~/.config/mise/conf.d/machine.toml, which mise merges with mise.toml.
+#
+# Each [groups.<name>] is one menu screen, shown in file order. Entries use the
+# same plain string selectors as mise.toml: `tools` entries are [tools]
+# selectors and `packages` entries are [bootstrap.packages] selectors.
+# Anything the shell config needs on every machine stays in mise.toml.
+
+[groups.agents]
+title = "AI coding agents"
+
+[groups.agents.tools]
+claude = "latest"
+opencode = "latest"
+pi = "latest"
+"npm:@openai/codex" = "latest"
+herdr = "latest"
+
+[groups.agents.packages]
+"brew:crit" = "latest"
+
+[groups.languages]
+title = "Languages and runtimes"
+
+[groups.languages.tools]
+node = "26"
+python = "3.15"
+go = "latest"
+rust = "latest"
+zig = "latest"
+java = "corretto-21"
+bun = "latest"
+uv = "latest"
+pnpm = "latest"
+
+[groups.cli]
+title = "CLI extras"
+
+[groups.cli.tools]
+"aqua:aws/aws-cli" = "latest"
+lazygit = "latest"
+pandoc = "latest"
+
+[groups.cli.packages]
+"brew:act" = "latest"
+"brew:docker" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:htop" = "latest"
+"brew:imagemagick" = "latest"
+"brew:tree" = "latest"
+"brew:wget" = "latest"
+
+[groups.apps]
+title = "Desktop apps"
+
+[groups.apps.packages]
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:iterm2" = "latest"
+"brew-cask:jdownloader" = "latest"
+"brew-cask:nordvpn" = "latest"
+"brew-cask:notion" = "latest"
+"brew-cask:pulsar" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:rectangle" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:vlc" = "latest"
+"brew-cask:wispr-flow" = "latest"

@@ -64,6 +64,21 @@ printf '%s\n' 'Links'
 check_link '~/.dotfiles' "$HOME_DOTFILES" "$ROOT"
 check_link 'Mise config' "$MISE_CONFIG" "$ROOT/mise.toml"
 
+printf '%s\n' 'Machine selection'
+if command -v mise >/dev/null 2>&1; then
+  selection="$("$ROOT/scripts/select-tools.sh" --check 2>&1)"
+  selection_status=$?
+  case "$selection_status" in
+    0) pass 'machine config matches catalog.toml and the recorded choices' ;;
+    3) warn 'catalog.toml has entries this machine has not chosen yet (run ./bootstrap.sh or mise run select)' ;;
+    1) fail 'machine config needs regenerating (run ./bootstrap.sh)' ;;
+    *) fail 'cannot check the machine selection (fix catalog.toml)' ;;
+  esac
+  if [[ "$selection_status" -ne 0 ]]; then
+    printf '%s\n' "$selection" | sed 's/^/    /'
+  fi
+fi
+
 printf '%s\n' 'Mise state'
 if command -v mise >/dev/null 2>&1; then
   # Let mise validate its complete configured inventory; do not duplicate it here.
@@ -133,7 +148,7 @@ done
 
 printf '%s\n' 'Syntax'
 if command -v bash >/dev/null 2>&1; then
-  for file in "$ROOT/bootstrap.sh" "$ROOT"/scripts/*.sh; do
+  for file in "$ROOT/bootstrap.sh" "$ROOT"/scripts/*.sh "$ROOT"/tests/*.sh; do
     [[ -f "$file" ]] || continue
     if bash -n "$file"; then
       pass "bash syntax: ${file#$ROOT/}"

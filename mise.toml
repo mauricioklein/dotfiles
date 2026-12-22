@@ -3,61 +3,26 @@ dotfiles.root = "~/.dotfiles"
 minimum_release_age = "1d"
 task.run_auto_install = false
 
+# Core tools and packages the shell config and scripts need on every machine.
+# Optional ones live in catalog.toml; bootstrap.sh writes this machine's
+# choices to ~/.config/mise/conf.d/machine.toml, which mise merges with this.
 [bootstrap.packages]
 "brew:zsh" = "latest"
 "brew:git" = "latest"
+"brew:vim" = "latest"
 "brew:worktrunk" = "latest"
 "brew:eza" = "latest"
-"brew:ffmpeg" = "latest"
-"brew:imagemagick" = "latest"
-"brew:act" = "latest"
-"brew:crit" = "latest"
-"brew:docker" = "latest"
-"brew:htop" = "latest"
-"brew:tree" = "latest"
-"brew:vim" = "latest"
-"brew:wget" = "latest"
-
-"brew-cask:docker-desktop" = "latest"
-"brew-cask:google-chrome" = "latest"
-"brew-cask:iterm2" = "latest"
-"brew-cask:jdownloader" = "latest"
-"brew-cask:nordvpn" = "latest"
-"brew-cask:notion" = "latest"
-"brew-cask:pulsar" = "latest"
-"brew-cask:raycast" = "latest"
-"brew-cask:rectangle" = "latest"
-"brew-cask:visual-studio-code" = "latest"
-"brew-cask:vlc" = "latest"
-"brew-cask:wispr-flow" = "latest"
 
 [tools]
-"aqua:aws/aws-cli" = "latest"
 bat = "latest"
-bun = "latest"
-claude = "latest"
 delta = "latest"
 fd = "latest"
 fzf = "latest"
 gh = "latest"
-go = "latest"
-herdr = "latest"
-java = "corretto-21"
-lazygit = "latest"
 jq = "latest"
-node = "26"
-opencode = "latest"
-pandoc = "latest"
-pi = "latest"
-python = "3.15"
 ripgrep = "latest"
-rust = "latest"
 starship = "latest"
-uv = "latest"
-zig = "latest"
 zoxide = "latest"
-pnpm = "latest"
-"npm:@openai/codex" = "latest"
 
 [tasks.bootstrap]
 dir = "~/.dotfiles"
@@ -71,7 +36,14 @@ run = "./scripts/check.sh"
 [tasks.repair]
 description = "Apply the declared setup, regenerate artifacts, and check it"
 dir = "~/.dotfiles"
+raw = true
 run = ["./bootstrap.sh", "./scripts/repair.sh", "mise run check"]
+
+[tasks.select]
+description = "Review this machine's optional tools and packages from catalog.toml"
+dir = "~/.dotfiles"
+raw = true
+run = "./scripts/select-tools.sh --reconfigure"
 
 [tasks.test]
 description = "Run the dotfiles script tests"
@@ -82,17 +54,22 @@ run = "./tests/select-tools.sh"
 description = "Preview tool, package, prune, and unmanaged package changes"
 dir = "~/.dotfiles"
 run = [
+  "./scripts/select-tools.sh --check; printf '\\n'",
   "mise upgrade --dry-run; printf '\\n'",
   "mise outdated --bump; printf '\\n'",
   "mise bootstrap packages upgrade --dry-run; printf '\\n'",
   "mise prune --dry-run; printf '\\n'",
   "mise bootstrap packages import --manager brew --dry-run --path mise.toml; printf '\\n'",
+  "echo 'Some formulae above may be optional entries from catalog.toml; add new ones to catalog.toml unless every machine needs them.'",
 ]
 
 [tasks.update]
 description = "Apply policy-safe updates, regenerate artifacts, and check"
 dir = "~/.dotfiles"
 run = [
+  # mise prune removes tools no config selects: refuse to run while the
+  # machine config is missing or stale, or it would prune optional tools.
+  './scripts/select-tools.sh --check > /dev/null || [ $? -eq 3 ] || { echo "✗ machine config is missing or stale; run ./bootstrap.sh before updating" >&2; exit 1; }',
   "mise upgrade",
   "mise prune -y",
   "mise bootstrap packages upgrade",

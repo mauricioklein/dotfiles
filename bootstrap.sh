@@ -4,6 +4,37 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 MISE_INSTALLER=""
 GIT_CONFIG_TMP=""
+SELECT_ARGS=()
+
+usage() {
+  cat <<'EOF'
+Usage: bootstrap.sh [--all | --none | --reconfigure]
+
+Set up or update this machine from the dotfiles. The first run asks which
+optional tools from catalog.toml to install; later runs ask only about entries
+added to the catalog since.
+
+  --all          install every optional catalog entry, without asking
+  --none         install only the core tools from mise.toml, without asking
+  --reconfigure  review every optional entry again
+  -h, --help     show this help
+EOF
+}
+
+while (($#)); do
+  case "$1" in
+    --all | --none | --reconfigure)
+      if ((${#SELECT_ARGS[@]})); then
+        echo "✗ Error: choose only one of --all, --none, --reconfigure" >&2
+        exit 2
+      fi
+      SELECT_ARGS=("$1")
+      ;;
+    -h | --help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+  shift
+done
 
 cleanup() {
   local status=$?
@@ -107,9 +138,14 @@ preserve_for_symlink() {
 preserve_for_symlink "$HOME/.gitconfig"
 preserve_for_symlink "$HOME/.hushlogin"
 
-# ── Step 3: mise bootstrap (packages, dotfiles, tools, bootstrap task) ──
+# ── Step 3: Choose this machine's optional tools ──
 echo ""
-echo "── Step 3: mise bootstrap"
+echo "── Step 3: Tool selection"
+DOTFILES_BOOTSTRAP=1 "$DOTFILES_DIR/scripts/select-tools.sh" ${SELECT_ARGS[@]+"${SELECT_ARGS[@]}"}
+
+# ── Step 4: mise bootstrap (packages, dotfiles, tools, bootstrap task) ──
+echo ""
+echo "── Step 4: mise bootstrap"
 mise bootstrap
 echo "  ✓ Bootstrap complete"
 
