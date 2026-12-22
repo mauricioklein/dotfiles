@@ -5,7 +5,7 @@
 For normal maintenance:
 
 ```bash
-mise run update:preview
+mise run update --preview
 # review the output and approve the intended changes
 mise run update
 mise run check
@@ -23,7 +23,7 @@ or mise self-update.
 ## Version policy
 
 The two-day `minimum_release_age` in `mise.toml` is the release hold for
-mise-managed updates. `mise run update:preview` shows:
+mise-managed updates. `mise run update --preview` shows:
 
 - `mise upgrade --dry-run` for updates within current selectors;
 - `mise outdated --bump` for candidates outside those selectors;
@@ -31,7 +31,8 @@ mise-managed updates. `mise run update:preview` shows:
 - prunable installed versions; and
 - Homebrew formulae that could be imported, without writing the config.
 
-`mise run update` upgrades only within declared selectors, upgrades declared
+Both modes live in `scripts/update.sh`. `mise run update` upgrades only within
+declared selectors, prunes tool versions no config selects, upgrades declared
 bootstrap packages, regenerates integrations, and runs the check. It does not
 rewrite `mise.toml`. Review any explicit change to a Node/Python constraint or
 exact Java selector as a compatibility decision before applying it. Updating
@@ -77,7 +78,7 @@ requires it, preview the result, then prune only after approval. The selector
 reports catalog entries that were removed or deselected but does not uninstall
 them. The `mise prune -y` step of `mise run update` does remove tool versions no
 config selects any more, so deselected or removed catalog tools are uninstalled
-on the next approved update; `mise run update:preview` lists them. Homebrew
+on the next approved update; `mise run update --preview` lists them. Homebrew
 packages are removed only by an explicit `mise bootstrap packages prune`.
 `mise run update` refuses to run while the machine config is missing or stale,
 so a machine that has not run the selector yet cannot prune its optional tools. Removing a

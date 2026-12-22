@@ -50,32 +50,10 @@ description = "Run the dotfiles script tests"
 dir = "~/.dotfiles"
 run = "./tests/select-tools.sh"
 
-[tasks."update:preview"]
-description = "Preview tool, package, prune, and unmanaged package changes"
-dir = "~/.dotfiles"
-run = [
-  "./scripts/select-tools.sh --check; printf '\\n'",
-  "mise upgrade --dry-run; printf '\\n'",
-  "mise outdated --bump; printf '\\n'",
-  "mise bootstrap packages upgrade --dry-run; printf '\\n'",
-  "mise prune --dry-run; printf '\\n'",
-  "mise bootstrap packages import --manager brew --dry-run --path mise.toml; printf '\\n'",
-  "echo 'Some formulae above may be optional entries from catalog.toml; add new ones to catalog.toml unless every machine needs them.'",
-]
-
 [tasks.update]
-description = "Apply policy-safe updates, regenerate artifacts, and check"
+description = "Apply policy-safe updates, regenerate artifacts, and check (--preview to only show them)"
 dir = "~/.dotfiles"
-run = [
-  # mise prune removes tools no config selects: refuse to run while the
-  # machine config is missing or stale, or it would prune optional tools.
-  './scripts/select-tools.sh --check > /dev/null || [ $? -eq 3 ] || { echo "✗ machine config is missing or stale; run ./bootstrap.sh before updating" >&2; exit 1; }',
-  "mise upgrade",
-  "mise prune -y",
-  "mise bootstrap packages upgrade",
-  "./scripts/generate-caches.sh",
-  "mise run check",
-]
+run = "./scripts/update.sh"
 
 [tasks."brew:upgrade:unmanaged"]
 description = "Upgrade all Homebrew packages, including packages not managed by mise, then clean up"

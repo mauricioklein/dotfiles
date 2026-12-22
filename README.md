@@ -31,13 +31,13 @@ The bootstrap preserves an existing Git identity in the private
 mise run check             # read-only health check
 mise run repair            # apply declared state and regenerate artifacts
 mise run select            # review this machine's optional tools
-mise run update:preview    # preview eligible updates
+mise run update --preview  # preview eligible updates
 mise run update            # apply approved policy-safe updates
 exec zsh
 /usr/bin/time -p zsh -i -c exit
 ```
 
-Run `mise run update:preview` before `mise run update`. Updates respect the
+Run `mise run update --preview` before `mise run update`. Updates respect the
 2-day release hold in `mise.toml`; changing an exact or major selector is a
 separate reviewed edit.
 
